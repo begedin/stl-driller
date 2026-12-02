@@ -1571,13 +1571,13 @@ onUnmounted(() => {
               </dd>
             </dl>
             <p v-else class="text-gray-500 italic m-0">
-              Click to select a face, ⌘/Ctrl+click to select the second face
+              Select the face where the holes should start.
             </p>
           </section>
 
           <!-- Drilling Parameters Section -->
           <section
-            v-if="selectedFaces.length === 2"
+            v-if="selectedFaces.length > 0"
             aria-label="Drilling parameters"
             class="flex items-center gap-6 px-4 py-3 bg-white/5 rounded-lg text-sm flex-wrap"
           >
@@ -1594,7 +1594,13 @@ onUnmounted(() => {
               />
               <span id="diameterUnit" class="text-gray-500">mm</span>
             </fieldset>
-            <dl v-if="expectedHoleGrid" class="flex items-center gap-2 m-0">
+            <p v-if="selectedFaces.length === 1" class="text-gray-300 m-0" role="status">
+              Rotate the model. Hold ⌘ or Ctrl and click the opposite face.
+            </p>
+            <p v-else-if="!currentWallData" class="text-warning m-0" role="status">
+              These faces have no common drill area. Hold ⌘ or Ctrl and select another face.
+            </p>
+            <dl v-else-if="expectedHoleGrid" class="flex items-center gap-2 m-0">
               <dt class="text-gray-500">Grid:</dt>
               <dd class="text-accent font-semibold m-0">
                 {{ expectedHoleGrid.numX }} × {{ expectedHoleGrid.numY }} ({{
